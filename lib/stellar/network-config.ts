@@ -58,7 +58,12 @@ export function horizonUrl(network: Network): string {
     case "testnet":
     default:
       return (
-        pickEnv("NEXT_PUBLIC_HORIZON_URL_TESTNET", "HORIZON_URL_TESTNET") ??
+        pickEnv(
+          "NEXT_PUBLIC_HORIZON_URL_TESTNET",
+          "NEXT_PUBLIC_HORIZON_URL",
+          "HORIZON_URL_TESTNET",
+          "HORIZON_URL",
+        ) ??
         DEFAULTS.horizon.testnet
       );
   }
@@ -85,7 +90,9 @@ export function sorobanRpcUrl(network: Network): string {
       return (
         pickEnv(
           "NEXT_PUBLIC_SOROBAN_RPC_URL_TESTNET",
+          "NEXT_PUBLIC_SOROBAN_RPC_URL",
           "SOROBAN_RPC_URL_TESTNET",
+          "SOROBAN_RPC_URL",
         ) ?? DEFAULTS.rpc.testnet
       );
   }

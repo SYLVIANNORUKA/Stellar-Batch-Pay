@@ -404,9 +404,10 @@ vercel --prod
 For flexibility and multi-platform deployment, use the committed
 [`Dockerfile`](../Dockerfile) at the repo root. It is a multi-stage build
 based on `node:22-alpine` that:
-
-````dockerfile
-FROM node:22-alpine
+The image is a multi-stage build with a build stage that installs native
+build dependencies (for `better-sqlite3`) and a slim runtime stage that
+runs as a non-root `node` user. It also exposes a `HEALTHCHECK` hitting
+`/api/health` to let orchestration layers verify runtime readiness.
 
 The accompanying `.dockerignore` keeps `node_modules`, `.next`,
 `contracts/target`, `.env*`, and `data/` out of the build context.
@@ -422,6 +423,8 @@ docker build -t stellar-bulk-pay:latest .
 docker run --rm -p 3000:3000 \
   -e NODE_ENV=production \
   -e STELLAR_SECRET_KEY="$STELLAR_SECRET_KEY" \
+  -e SOROBAN_RPC_URL_TESTNET=http://localhost:8001 \
+  -e NEXT_PUBLIC_HORIZON_URL_TESTNET=http://localhost:8000 \
   -v "$(pwd)/data:/app/data" \
   stellar-bulk-pay:latest
 ```
